@@ -5,19 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MM.Store</title>
 <style>
-:root{--bg:#0b0f14;--card:#11151a;--muted:#9aa4ad;--accent:#ff9900}
-body{margin:0;padding:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#e6eef6;}
-.topbar-aws{background:#080b0f;border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:60}
+/* === MM.Store - Dark Neon Theme === */
+:root{
+  --bg:#0b0f14;
+  --panel:#0f1720;
+  --muted:#9aa4ad;
+  --accent:#ff9900;
+  --card:#11151a;
+  --glass:rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{background:linear-gradient(180deg,#06070a 0%, #0b0f14 100%); color:#e6eef6; -webkit-font-smoothing:antialiased; min-height:100vh}
+
+/* Topbar */
+.topbar-aws{background:#080b0f; border-bottom:1px solid rgba(255,255,255,0.03); position:sticky; top:0; z-index:60}
 .topbar-row{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
-.logo-img{height:42px;width:auto}
-.hero-banner{max-width:1200px;margin:20px auto;padding:28px;border-radius:12px;text-align:center}
-.hero-banner h1{font-size:28px;margin-bottom:10px;color:#fff}
-.hero-banner p{color:var(--muted);font-size:14px}
+.logo-area{display:flex;align-items:center;gap:12px}
+.icon-btn{background:none;border:none;color:#cbd5e1;font-size:20px;cursor:pointer}
+
+/* Search Area */
+.search-area{flex:1;display:flex;gap:8px;align-items:center;min-width:360px}
+.search-area select{padding:8px;border-radius:6px;border:none;background:#0c1116;color:var(--muted);min-width:120px}
+.search-area input{flex:1;padding:10px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef6}
+.search-btn{background:var(--accent);border:none;padding:10px 12px;border-radius:6px;font-weight:700;cursor:pointer;color:#111}
+
+/* Top Actions */
+.top-actions{display:flex;gap:16px;align-items:center}
+.top-actions small{font-size:12px;color:var(--muted)}
+.top-actions a{color:#e6eef6;text-decoration:none}
+
+/* NEON / GLOW THEME LOGO */
+.logo-img{
+  height:42px;
+  width:auto;
+  object-fit:contain;
+  display:block;
+  filter: brightness(1.4) saturate(1.3);
+  transition: 0.3s ease;
+  border-radius:6px;
+  box-shadow: 0 0 8px var(--accent), 0 0 16px rgba(255,153,0,0.25);
+}
+.logo-img:hover{
+  filter: brightness(1.8) saturate(1.5);
+  box-shadow: 0 0 12px var(--accent), 0 0 20px rgba(255,153,0,0.35);
+  transform: scale(1.05);
+}
+
+/* Hero Banner */
+.hero-banner{
+  max-width:1200px;
+  margin:20px auto;
+  padding:28px;
+  border-radius:12px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  text-align:center;
+}
+.hero-banner h1{font-size:28px; margin-bottom:10px; color:#fff;}
+.hero-banner p{color:var(--muted); font-size:14px;}
+
+/* Product Grid */
 .product-section{max-width:1200px;margin:20px auto;padding:0 16px}
 .season-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.product-card{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);transition:transform .15s,box-shadow .15s}
-.product-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(255,153,0,0.3)}
-.product-card img{width:100%;height:200px;object-fit:cover}
+.product-card{
+  background:var(--card);
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.03);
+  transition:transform .15s, box-shadow .15s;
+}
+.product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 30px rgba(255,153,0,0.3);
+}
+.product-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  background:linear-gradient(90deg,#061014,#0b1220);
+}
 .product-body{padding:12px}
 .title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
 .desc{color:var(--muted);font-size:13px;min-height:36px}
@@ -25,53 +91,270 @@ body{margin:0;padding:0;font-family:Inter,Arial,sans-serif;background:var(--bg);
 .card-actions{margin-top:12px;display:flex;gap:8px}
 .btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
 .add-to-cart{background:var(--accent);color:#111}
+.view{background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.04)}
+
+/* Modal Login/Signup */
+.modal{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(3,7,11,0.7);display:flex;align-items:center;justify-content:center;
+  z-index:200;display:none;
+}
+.modal.active{display:flex;}
+.modal-content{
+  background:linear-gradient(180deg,#071018,#0b1116);
+  width:92%;max-width:400px;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+}
+.modal-content h2{color:#fff;margin-bottom:12px;}
+.modal-content input{
+  width:100%;padding:10px;margin:6px 0;border-radius:6px;border:1px solid rgba(255,255,255,0.04);
+  background:transparent;color:#e6eef6;
+}
+.modal-content button{
+  width:100%;padding:10px;border-radius:6px;border:none;background:var(--accent);color:#111;font-weight:700;margin-top:8px;
+}
+
+/* Cart Sidebar */
+#cartSidebar{
+  position:fixed;top:0;right:-320px;width:320px;height:100%;background:#071122;padding:20px;
+  transition:right .3s;z-index:150;overflow-y:auto;
+}
+#cartSidebar.active{right:0;}
+.cart-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cart-row span{color:#fff}
+
+/* Small screens */
+@media (max-width:880px){
+  .topbar-row{padding:8px}
+  .search-area{min-width:140px}
+  .product-card img{height:180px}
+}
 </style>
 </head>
 <body>
 
+<!-- Topbar -->
+<header class="topbar topbar-aws">
+  <div class="topbar-row">
+    <div class="logo-area">
+      <button id="hamburger" class="icon-btn">☰</button>
+      <img src="https://chatgpt.com/s/m_69099d2829b081919ac4583ef017d710" class="logo-img" alt="MM.Store" />
+    </div>
+    <div class="search-area">
+      <select id="catSelect"><option value="">All</option></select>
+      <input id="searchInput" placeholder="Search products"/>
+      <button id="searchBtn" class="search-btn">Search</button>
+    </div>
+    <div class="top-actions">
+      <div class="deliver-to"><small>Deliver to</small><span id="locationText">Pakistan</span></div>
+      <div class="account"><a href="#" id="loginOpen">Account</a></div>
+      <div class="cart-mini"><a href="#" id="cartToggle">Cart 🛒 <span id="cartCount">0</span></a></div>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+  <h1>Welcome to MM.Store</h1>
+  <p>Dark Neon Theme Shopping Experience.</p>
+</section>
+
+<!-- Product Grid -->
+<section class="product-section">
+  <div class="season-grid" id="productGrid">
+    <!-- Products will be generated by JS -->
+  </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar">
+  <h2>Cart 🛒</h2>
+  <div id="cartItems"></div>
+  <div><strong>Total: </strong><span id="cartTotal">$0</span></div>
+  <button id="checkoutBtn" class="btn add-to-cart">Checkout</button>
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <input type="text" placeholder="Email / Username" id="loginEmail">
+    <input type="password" placeholder="Password" id="loginPass">
+    <button id="loginBtn">Login</button>
+    <button id="loginClose" class="btn view">Close</button>
+  </div>
+</div>
+
+<script>
+// Sample products
+const products = [
+  {id:1,name:"Product 1",desc:"Cool product",price:29.99,img:"https://via.placeholder.com/220x200"},
+  {id:2,name:"Product 2",desc:"Another product",price:49.99,img:"https://via.placeholder.com/220x200"}
+];
+
+// Render products
+const grid = document.getElementById('productGrid');
+products.forEach(p=>{
+  const card = document.createElement('div');
+  card.className='product-card';
+  card.innerHTML=`
+    <img src="${p.img}" alt="${p.name}">
+    <div class="product-body">
+      <div class="title">${p.name}</div>
+      <div class="desc">${p.desc}</div>
+      <div class="price-row"><span class="price">$${p.price}</span></div>
+      <div class="card-actions">
+        <button class="btn add-to-cart" onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// Cart logic
+let cart = [];
+function addToCart(id){
+  const prod = products.find(p=>p.id===id);
+  cart.push(prod);
+  renderCart();
+  document.getElementById('cartSidebar').classList.add('active');
+}
+function renderCart(){
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  cartItems.innerHTML='';
+  let total=0;
+  cart.forEach((c,i)=>{
+    total+=c.price;
+    const row=document.createElement('div');
+    row.className='cart-row';
+    row.innerHTML=`<span>${c.name} - $${c.price}</span> <button onclick="removeCart(${i})">Remove</button>`;
+    cartItems.appendChild(row);
+  });
+  cartTotal.textContent='$'+total.toFixed(2);
+}
+function removeCart(i){cart.splice(i,1);renderCart();}
+
+// Cart toggle
+document.getElementById('cartToggle').addEventListener('click',()=>{document.getElementById('cartSidebar').classList.toggle('active');});
+
+// Login Modal
+document.getElementById('loginOpen').addEventListener('click',()=>{document.getElementById('loginModal').classList.add('active');});
+document.getElementById('loginClose').addEventListener('click',()=>{document.getElementById('loginModal').classList.remove('active');});
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM.Store - Product</title>
+<style>
+:root{
+  --bg:#0b0f14; --panel:#0f1720; --muted:#9aa4ad; --accent:#ff9900; --card:#11151a;
+}
+body{background:var(--bg);color:#e6eef6;font-family:Inter,Arial,sans-serif;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+.topbar-aws{background:#080b0f; border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:60}
+.topbar-row{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.logo-img{height:42px; width:auto; object-fit:contain; display:block; filter: brightness(1.4) saturate(1.3); border-radius:6px; box-shadow:0 0 8px var(--accent),0 0 16px rgba(255,153,0,0.25); transition:0.3s;}
+.logo-img:hover{filter:brightness(1.8) saturate(1.5); transform:scale(1.05); box-shadow:0 0 12px var(--accent),0 0 20px rgba(255,153,0,0.35);}
+.product-container{max-width:1200px;margin:20px auto;padding:16px;display:flex;gap:24px;flex-wrap:wrap}
+.product-gallery{flex:1; min-width:300px; display:flex;flex-direction:column; gap:10px}
+.product-gallery-main{width:100%;height:400px;background:#11151a;border-radius:12px;overflow:hidden}
+.product-gallery-main img{width:100%;height:100%;object-fit:cover}
+.product-thumbs{display:flex;gap:10px; margin-top:8px}
+.product-thumbs img{width:60px;height:60px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:.2s}
+.product-thumbs img.active{border-color:var(--accent)}
+.product-details{flex:1; min-width:300px}
+.product-details h1{font-size:24px;margin-bottom:12px}
+.product-details p{color:var(--muted);margin-bottom:12px}
+.price{font-size:20px;color:var(--accent);margin-bottom:12px}
+.quantity-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.quantity-row input{width:60px;padding:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:#11151a;color:#fff;text-align:center}
+.btn{padding:10px 16px;border-radius:8px;border:none;font-weight:700;cursor:pointer}
+.add-to-cart{background:var(--accent);color:#111;margin-right:8px}
+.buy-now{background:#fff;color:#111}
+
+/* Responsive */
+@media(max-width:880px){.product-container{flex-direction:column}.product-gallery-main{height:300px}}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
 <header class="topbar-aws">
   <div class="topbar-row">
     <img src="https://chatgpt.com/s/m_69099d2829b081919ac4583ef017d710" class="logo-img" alt="MM.Store">
   </div>
 </header>
 
-<section class="hero-banner">
-  <h1>Welcome to MM.Store</h1>
-  <p>Dark Neon Theme Shopping Experience.</p>
-</section>
+<!-- Product Page -->
+<div class="product-container">
+  <!-- Gallery -->
+  <div class="product-gallery">
+    <div class="product-gallery-main">
+      <img id="mainImg" src="https://via.placeholder.com/400x400" alt="Product">
+    </div>
+    <div class="product-thumbs">
+      <img src="https://via.placeholder.com/400x400" class="active" onclick="changeImg(this)">
+      <img src="https://via.placeholder.com/400x400/ff9900" onclick="changeImg(this)">
+      <img src="https://via.placeholder.com/400x400/111111" onclick="changeImg(this)">
+    </div>
+  </div>
 
-<section class="product-section">
-  <div class="season-grid" id="productGrid"></div>
-</section>
+  <!-- Details -->
+  <div class="product-details">
+    <h1>Sample Product</h1>
+    <p>This is a beautiful product in our MM.Store Dark Neon collection.</p>
+    <div class="price">$49.99</div>
+    <div class="quantity-row">
+      Quantity: <input type="number" id="quantity" value="1" min="1">
+    </div>
+    <button class="btn add-to-cart" onclick="addToCart()">Add to Cart</button>
+    <button class="btn buy-now" onclick="buyNow()">Buy Now</button>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" style="position:fixed;top:0;right:-320px;width:320px;height:100%;background:#071122;padding:20px;transition:right .3s;z-index:150;overflow-y:auto;">
+<h2>Cart 🛒</h2>
+<div id="cartItems"></div>
+<div><strong>Total: </strong><span id="cartTotal">$0</span></div>
+<button onclick="checkout()" class="btn add-to-cart">Checkout</button>
+</div>
 
 <script>
-// Load products from localStorage
-let products = JSON.parse(localStorage.getItem('mmProducts') || '[]');
-const grid = document.getElementById('productGrid');
-function renderProducts(){
-  grid.innerHTML='';
-  products.forEach((p,i)=>{
-    const card=document.createElement('div'); card.className='product-card';
-    card.innerHTML=`<img src="${p.img[0]}" alt="${p.name}">
-      <div class="product-body">
-        <div class="title">${p.name}</div>
-        <div class="desc">${p.desc}</div>
-        <div class="price-row"><span class="price">$${p.price}</span></div>
-        <div class="card-actions">
-          <button class="btn add-to-cart" onclick="viewProduct(${i})">View / Buy</button>
-        </div>
-      </div>`;
-    grid.appendChild(card);
-  });
+// Gallery
+function changeImg(el){
+  document.getElementById('mainImg').src = el.src;
+  document.querySelectorAll('.product-thumbs img').forEach(img=>img.classList.remove('active'));
+  el.classList.add('active');
 }
-renderProducts();
 
-// View product function
-function viewProduct(i){
-  const p=products[i];
-  localStorage.setItem('currentProduct', JSON.stringify({...p, id:i}));
-  window.location.href='product.html';
+// Cart system
+let cart=[];
+function addToCart(){
+  const qty = parseInt(document.getElementById('quantity').value);
+  const product = {name:"Sample Product", price:49.99, qty:qty};
+  cart.push(product);
+  renderCart();
+  document.getElementById('cartSidebar').style.right='0';
 }
+function renderCart(){
+  const container=document.getElementById('cartItems');
+  const totalEl=document.getElementById('cartTotal');
+  container.innerHTML='';
+  let total=0;
+  cart.forEach((p,i)=>{
+    total+=p.price*p.qty;
+    const div=document.createElement('div');
+    div.style.marginBottom='10px';
+    div.innerHTML=`${p.name} x ${p.qty} - $${(p.price*p.qty).toFixed(2)} <button onclick="removeCart(${i})">Remove</button>`;
+    container.appendChild(div);
+  });
+  totalEl.textContent='$'+total.toFixed(2);
+}
+function removeCart(i){cart.splice(i,1);renderCart();}
+function buyNow(){addToCart();alert('Proceeding to checkout...');}
+function checkout(){alert('Checkout feature coming soon!');}
 </script>
 
 </body>
