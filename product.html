@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM.Store - Product</title>
+<style>
+body{margin:0;padding:0;font-family:Inter,Arial,sans-serif;background:#0b0f14;color:#e6eef6;}
+.product-container{max-width:1000px;margin:30px auto;padding:20px;display:flex;gap:24px;flex-wrap:wrap}
+.product-gallery-main{width:100%;height:400px;background:#11151a;border-radius:12px;overflow:hidden}
+.product-gallery-main img{width:100%;height:100%;object-fit:cover}
+.product-thumbs{display:flex;gap:10px;margin-top:8px}
+.product-thumbs img{width:60px;height:60px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:.2s}
+.product-thumbs img.active{border-color:#ff9900}
+.product-details{flex:1;min-width:300px}
+.product-details h1{font-size:24px;margin-bottom:12px}
+.price{font-size:20px;color:#ff9900;margin-bottom:12px}
+.quantity-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.quantity-row input{width:60px;padding:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:#11151a;color:#fff;text-align:center}
+.btn{padding:8px 12px;border-radius:8px;border:none;background:#ff9900;color:#111;font-weight:700;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="product-container">
+  <div class="product-gallery">
+    <div class="product-gallery-main"><img id="mainImg" src="" alt="Product"></div>
+    <div class="product-thumbs" id="thumbs"></div>
+  </div>
+  <div class="product-details">
+    <h1 id="prodName"></h1>
+    <p id="prodDesc"></p>
+    <div class="price" id="prodPrice"></div>
+    <div class="quantity-row">Quantity: <input type="number" id="quantity" value="1" min="1"></div>
+    <button class="btn" onclick="addToCartProduct()">Add to Cart</button>
+    <button class="btn" onclick="checkoutNow()">Buy Now</button>
+  </div>
+</div>
+
+<script>
+// Get current product
+let p = JSON.parse(localStorage.getItem('currentProduct'));
+if(!p){alert('No product selected'); window.location.href='index.html';}
+
+document.getElementById('prodName').textContent=p.name;
+document.getElementById('prodDesc').textContent=p.desc;
+document.getElementById('prodPrice').textContent='$'+p.price;
+document.getElementById('mainImg').src=p.img[0];
+
+const thumbs=document.getElementById('thumbs');
+p.img.forEach((i,idx)=>{
+  const img=document.createElement('img'); img.src=i;
+  if(idx===0) img.classList.add('active');
+  img.onclick=function(){
+    document.getElementById('mainImg').src=i;
+    thumbs.querySelectorAll('img').forEach(im=>im.classList.remove('active')); img.classList.add('active');
+  }
+  thumbs.appendChild(img);
+});
+
+// Cart system
+let cart = JSON.parse(localStorage.getItem('mmCart') || '[]');
+function addToCartProduct(){
+  const qty=parseInt(document.getElementById('quantity').value);
+  cart.push({...p, qty});
+  localStorage.setItem('mmCart', JSON.stringify(cart));
+  alert('Added to cart!');
+}
+function checkoutNow(){addToCartProduct(); window.location.href='checkout.html';}
+</script>
+
+</body>
+</html>

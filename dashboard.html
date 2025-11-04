@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM.Store - Seller Dashboard</title>
+<style>
+:root{--bg:#0b0f14;--panel:#0f1720;--muted:#9aa4ad;--accent:#ff9900;--card:#11151a}
+body{background:var(--bg);color:#e6eef6;font-family:Inter,Arial,sans-serif;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+.topbar-aws{background:#080b0f;border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:60}
+.topbar-row{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.logo-img{height:42px;width:auto;object-fit:contain;display:block;filter: brightness(1.4) saturate(1.3);border-radius:6px;box-shadow:0 0 8px var(--accent),0 0 16px rgba(255,153,0,0.25);transition:0.3s}
+.logo-img:hover{filter:brightness(1.8) saturate(1.5);transform:scale(1.05);box-shadow:0 0 12px var(--accent),0 0 20px rgba(255,153,0,0.35)}
+
+.dashboard-container{max-width:1000px;margin:30px auto;padding:20px;background:var(--card);border-radius:12px}
+.dashboard-container h1{margin-bottom:20px;color:#fff;text-align:center}
+.form-group{margin-bottom:12px;display:flex;flex-direction:column}
+.form-group input{padding:10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#e6eef6}
+.form-group label{margin-bottom:4px;color:var(--muted)}
+.btn{padding:10px 16px;border-radius:8px;border:none;background:var(--accent);color:#111;font-weight:700;cursor:pointer;margin-top:8px}
+.product-table{width:100%;margin-top:20px;border-collapse:collapse}
+.product-table th,.product-table td{padding:10px;border:1px solid rgba(255,255,255,0.1);text-align:left;color:#e6eef6}
+.product-table th{color:var(--accent)}
+.product-table img{width:50px;height:50px;object-fit:cover;border-radius:4px}
+.action-btn{background:#ff4444;color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;margin-right:4px}
+</style>
+</head>
+<body>
+
+<header class="topbar-aws">
+  <div class="topbar-row">
+    <img src="https://chatgpt.com/s/m_69099d2829b081919ac4583ef017d710" class="logo-img" alt="MM.Store">
+  </div>
+</header>
+
+<div class="dashboard-container">
+  <h1>Seller Dashboard</h1>
+  
+  <div id="formContainer">
+    <div class="form-group"><label>Product Name</label><input type="text" id="prodName"></div>
+    <div class="form-group"><label>Description</label><input type="text" id="prodDesc"></div>
+    <div class="form-group"><label>Price</label><input type="number" id="prodPrice" step="0.01"></div>
+    <div class="form-group"><label>Image URLs (comma separated)</label><input type="text" id="prodImages" placeholder="https://img1.jpg,https://img2.jpg"></div>
+    <button id="addProdBtn" class="btn">Add / Update Product</button>
+  </div>
+
+  <table class="product-table">
+    <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Actions</th></tr></thead>
+    <tbody id="productTableBody"></tbody>
+  </table>
+</div>
+
+<script>
+let products = JSON.parse(localStorage.getItem('mmProducts') || '[]');
+let editIndex = null;
+function renderProducts(){
+  const tbody=document.getElementById('productTableBody');
+  tbody.innerHTML='';
+  products.forEach((p,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><img src="${p.img[0]}" alt="${p.name}"></td>
+      <td>${p.name}</td>
+      <td>$${p.price.toFixed(2)}</td>
+      <td>
+        <span class="action-btn" onclick="editProduct(${i})">Edit</span>
+        <span class="action-btn" onclick="deleteProduct(${i})">Delete</span>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+renderProducts();
+document.getElementById('addProdBtn').addEventListener('click',()=>{
+  const name=document.getElementById('prodName').value.trim();
+  const desc=document.getElementById('prodDesc').value.trim();
+  const price=parseFloat(document.getElementById('prodPrice').value);
+  const imgs=document.getElementById('prodImages').value.split(',').map(i=>i.trim()).filter(i=>i);
+  if(!name||!desc||!price||imgs.length===0){alert('Fill all fields'); return;}
+  const product={name,desc,price,img:imgs};
+  if(editIndex!==null){products[editIndex]=product;editIndex=null;} else {products.push(product);}
+  localStorage.setItem('mmProducts',JSON.stringify(products));
+  renderProducts();
+  document.getElementById('prodName').value='';document.getElementById('prodDesc').value='';document.getElementById('prodPrice').value='';document.getElementById('prodImages').value='';
+  alert('Product saved!');
+});
+function editProduct(i){
+  const p=products[i];
+  document.getElementById('prodName').value=p.name;
+  document.getElementById('prodDesc').value=p.desc;
+  document.getElementById('prodPrice').value=p.price;
+  document.getElementById('prodImages').value=p.img.join(',');
+  editIndex=i;
+}
+function deleteProduct(i){
+  if(confirm('Delete this product?')){
+    products.splice(i,1);
+    localStorage.setItem('mmProducts',JSON.stringify(products));
+    renderProducts();
+  }
+}
+</script>
+
+</body>
+</html>
